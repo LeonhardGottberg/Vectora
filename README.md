@@ -5,6 +5,8 @@
 Vectora lets you fly through the world with a free camera, place objects, propsets and plants, move and rotate them with a 3D gizmo, and organise everything into YMAPs. 
 YMAPs are saved automatically on the client and can be exported as `.ymap.xml` for use in your own map resources, or imported from existing `.ymap.xml` files to keep editing them in-game.
 
+**Coming from Spooner?** On first start, Vectora reads your existing Spooner database, copies it over and converts it to its own format, so you won't lose your existing projects.
+
 It has no framework dependency: no database, no ESX/VORP/RSG. Permissions use the server's built-in ACE system.
 
 - **Version:** 2.0.0
