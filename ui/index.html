@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectora</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/sheet.css">
+</head>
+<body>
+
+<canvas id="overlay" class="overlay" aria-hidden="true"></canvas>
+
+<div id="hud" class="hud" hidden>
+  <nav class="histbar" data-h="hist" aria-label="History" data-i18n-aria="hist.aria">
+    <button type="button" class="hist-btn" data-h="histUndo" disabled>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2 7l4 4M2.5 7H10a4 4 0 0 1 0 8H8"/></svg>
+      <span data-i18n="hist.undo">Undo</span>
+    </button>
+    <button type="button" class="hist-btn" data-h="histRedo" disabled>
+      <span data-i18n="hist.redo">Redo</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3 4 4-4 4m3.5-4H6a4 4 0 0 0 0 8h2"/></svg>
+    </button>
+    <div class="hist-tip" data-h="histTip" hidden></div>
+  </nav>
+
+  <section class="titleblock" aria-label="Editor status" data-i18n-aria="hud.aria.status">
+    <div class="tb-row tb-target">
+      <span class="tb-model" data-h="model">No target</span>
+      <span class="tb-kind" data-h="kind"></span>
+    </div>
+    <div class="tb-row tb-ids">
+      <span class="tb-cell"><span class="tb-k" data-i18n="hud.k.id">ID</span><span class="tb-v" data-h="id">–</span></span>
+      <span class="tb-cell"><span class="tb-k" data-i18n="hud.k.handle">Handle</span><span class="tb-v" data-h="handle">–</span></span>
+      <span class="tb-cell"><span class="tb-k" data-i18n="hud.k.net">Net</span><span class="tb-v" data-h="net">–</span></span>
+    </div>
+    <div class="tb-row tb-xyz">
+      <span class="tb-cell ax ax-x"><span class="tb-k">X</span><span class="tb-v" data-h="x">–</span></span>
+      <span class="tb-cell ax ax-y"><span class="tb-k">Y</span><span class="tb-v" data-h="y">–</span></span>
+      <span class="tb-cell ax ax-z"><span class="tb-k">Z</span><span class="tb-v" data-h="z">–</span></span>
+    </div>
+    <div class="tb-row tb-caption"><span data-h="xyzLabel">Pointer</span></div>
+
+    <div class="tb-row tb-speeds" data-h="speedsRow">
+      <span class="tb-cell tb-wide"><span class="tb-k" data-i18n="hud.k.camera">Camera</span><span class="tb-v" data-h="speed">–</span></span>
+    </div>
+
+    <div class="tb-row tb-gizmo" data-h="gizmoRow" hidden>
+      <span class="tb-cell tb-wide"><span class="tb-k" data-i18n="hud.k.gizmo">Gizmo</span><span class="tb-v" data-h="gMode">–</span></span>
+      <span class="tb-cell"><span class="tb-k" data-i18n="hud.k.space">Space</span><span class="tb-v" data-h="gSpace">–</span></span>
+      <span class="tb-cell"><span class="tb-k" data-i18n="hud.k.snap">Snap</span><span class="tb-v" data-h="gSnap">–</span></span>
+    </div>
+    <div class="tb-row tb-gizmo2" data-h="gizmoRow2" hidden>
+      <span class="tb-cell tb-wide"><span class="tb-k" data-i18n="hud.k.value">Value</span><span class="tb-v" data-h="gValue">–</span></span>
+    </div>
+    <div class="tb-row tb-notice" data-h="notice" hidden></div>
+
+    <div class="tb-row tb-foot">
+      <span class="tb-cell tb-wide"><span class="tb-k" data-i18n="hud.k.spawn">Spawn</span><span class="tb-v" data-h="spawn">none selected</span></span>
+      <span class="tb-cell"><span class="tb-k" data-i18n="hud.k.db">DB</span><span class="tb-v" data-h="db">–</span></span>
+    </div>
+    <div class="tb-row tb-brush" data-h="brushRow" hidden>
+      <span class="tb-cell tb-wide" data-h="brushCell"><span class="tb-k" data-i18n="hud.k.brush">Brush</span><span class="tb-v" data-h="brush">–</span></span>
+    </div>
+    <div class="tb-row tb-ymap">
+      <span class="tb-cell tb-wide" data-h="ymapCell"><span class="tb-k" data-i18n="hud.k.ymap">YMAP</span><span class="tb-v" data-h="ymap">–</span></span>
+    </div>
+    <div class="tb-row tb-heading">
+      <span class="tb-k" data-i18n="hud.k.heading">Heading</span><span class="tb-v" data-h="heading">–</span><span class="tb-bearing" data-h="bearing"></span>
+    </div>
+  </section>
+
+  <section class="legend" data-h="legend" hidden aria-label="Controls" data-i18n-aria="hud.aria.keys"></section>
+</div>
+
+<div id="layers" class="layers"></div>
+
+<button id="lang" class="lang-badge" type="button"></button>
+
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/nui.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/views/overlay.js"></script>
+<script src="js/views/hud.js"></script>
+<script src="js/views/spawn.js"></script>
+<script src="js/views/database.js"></script>
+<script src="js/views/storage.js"></script>
+<script src="js/views/properties.js"></script>
+<script src="js/views/help.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
